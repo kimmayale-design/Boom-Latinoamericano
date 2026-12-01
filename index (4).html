@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuatro escritores, un continente entero | Blog del Boom Latinoamericano</title>
+<meta name="description" content="Blog de Historia sobre García Márquez, Vargas Llosa, Cortázar y Fuentes, con una mirada a escritores ecuatorianos.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2315172e'/%3E%3Crect x='12' y='14' width='9' height='36' fill='%23f2c230'/%3E%3Crect x='24' y='20' width='9' height='30' fill='%232f6b4f'/%3E%3Crect x='36' y='12' width='9' height='38' fill='%232b4a9b'/%3E%3Crect x='48' y='18' width='6' height='32' fill='%23c2412d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --tinta:#1b1b2f;
+  --amarillo:#f2c230;
+  --verde:#2f6b4f;
+  --azul:#2b4a9b;
+  --rojo:#c2412d;
+  --noche:#15172e;
+  --oro:#ffd23f;
+  --display:"Alfa Slab One","Rockwell","Georgia",serif;
+  --texto:"Source Serif 4","Georgia","Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;font-family:var(--texto);font-size:18px;line-height:1.65;color:var(--tinta);background:#fff}
+img,svg{max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;letter-spacing:-.005em}
+p{margin:0 0 1em}
+
+/* franja con los colores de la bandera del Ecuador (amarillo 1/2, azul 1/4, rojo 1/4) */
+.bandera{height:10px;background:linear-gradient(to right,#ffd100 0 50%,#0b4fa3 50% 75%,#d62828 75% 100%)}
+
+/* navegación */
+.menu{display:flex;flex-wrap:wrap;gap:6px 26px;padding:16px 0;font-size:.95rem}
+.menu a{text-decoration:none;border-bottom:2px solid transparent;padding-bottom:2px}
+.menu a:hover{border-bottom-color:var(--tinta)}
+
+/* portada del blog */
+.hero{padding:28px 0 72px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(2.4rem,6.4vw,5.2rem);line-height:1.02;margin:18px 0 44px}
+.hero .lede{font-size:1.22rem;max-width:33em}
+.hero .firma{font-size:.98rem;margin-top:28px}
+.hero .firma mark{background:#ffe9a0;padding:0 .3em}
+.estante{display:flex;align-items:flex-end;gap:7px;height:430px;padding:0 18px;border-bottom:14px solid var(--tinta);position:relative}
+.estante::after{content:"";position:absolute;left:-10px;right:-10px;bottom:-14px;height:14px;background:var(--tinta)}
+.lomo{writing-mode:vertical-rl;transform:rotate(180deg);display:flex;justify-content:space-between;align-items:center;
+  width:84px;padding:24px 0;text-decoration:none;font-family:var(--display);font-size:1rem;line-height:1.1;white-space:nowrap;
+  border-block:12px solid rgba(0,0,0,.2);border-radius:3px;transition:translate .25s ease}
+.lomo .obra{font-size:.98rem}
+.lomo .autor{font-family:var(--texto);font-weight:600;font-size:.88rem;opacity:.9}
+.lomo:hover,.lomo:focus-visible{translate:0 -16px}
+.l1{background:var(--amarillo);color:#1a1405;height:405px}
+.l2{background:var(--verde);color:#f1f7ee;height:340px}
+.l3{background:var(--azul);color:#eef2ff;height:370px}
+.l4{background:var(--rojo);color:#fff4ef;height:425px}
+@keyframes subir{from{translate:0 60px;opacity:0}to{translate:0 0;opacity:1}}
+@media (prefers-reduced-motion:no-preference){
+  .lomo{animation:subir .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i) * 130ms + 150ms)}
+}
+
+/* qué fue el boom + línea de tiempo */
+.boom{padding:64px 0 80px;border-top:1px solid #e3e3ea}
+.boom .wrap{max-width:900px}
+.boom h2{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.1;margin-bottom:22px}
+.boom p{max-width:40em}
+.linea{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.linea li{border-top:6px solid var(--c);padding-top:14px}
+.linea .anio{font-family:var(--display);font-size:2rem;line-height:1}
+.linea strong{display:block;margin:8px 0 2px;line-height:1.25}
+.linea span{display:block;font-size:.95rem;line-height:1.45}
+.linea .quien{font-size:.9rem;opacity:.8;margin-bottom:6px}
+
+/* secciones de cada escritor */
+.autor{padding:84px 0}
+.autor .wrap{display:grid;grid-template-columns:300px 1fr;gap:64px;align-items:start}
+.s-amarillo{background:var(--amarillo);color:#1a1405}
+.s-verde{background:var(--verde);color:#f3f8f0}
+.s-azul{background:var(--azul);color:#f1f4ff}
+.s-rojo{background:var(--rojo);color:#fff6f2}
+.portada{aspect-ratio:3/4;display:flex;flex-direction:column;border-radius:3px 10px 10px 3px;overflow:hidden;
+  box-shadow:inset 12px 0 0 rgba(0,0,0,.16),0 22px 34px rgba(0,0,0,.28)}
+.portada .arte{flex:1;display:flex;align-items:center;justify-content:center;padding:26px 26px 6px 34px;min-height:0}
+.portada .arte svg{width:100%;height:100%}
+.portada .titulo{padding:0 22px 22px 32px}
+.portada .titulo b{display:block;font-family:var(--display);font-weight:400;font-size:1.32rem;line-height:1.1}
+.portada .titulo span{display:block;font-size:.9rem;margin-top:8px;font-weight:600}
+.p-amarillo{background:#16150f;color:#f2c230}
+.p-verde{background:#eaf3e5;color:#245640}
+.p-azul{background:#fff;color:#2b4a9b}
+.p-rojo{background:#1d1614;color:#f4e3da}
+.autor h2{font-size:clamp(2rem,4.6vw,3.2rem);line-height:1.04;margin-bottom:14px}
+.autor .importa{font-size:1.2rem;max-width:30em;margin-bottom:28px}
+.datos{display:grid;grid-template-columns:max-content 1fr;gap:8px 22px;margin:0 0 30px;padding:20px 0;border-block:1px solid currentColor;border-color:rgba(127,127,127,.55)}
+.datos dt{font-weight:700}
+.datos dd{margin:0}
+.autor h3{font-size:1.25rem;margin-bottom:12px}
+.obras{list-style:none;margin:0;padding:0;max-width:34em}
+.obras li{display:grid;grid-template-columns:4rem 1fr;gap:10px;padding:7px 0;border-bottom:1px solid rgba(127,127,127,.4)}
+.obras li:last-child{border-bottom:0}
+.obras b{font-family:var(--display);font-weight:400}
+
+/* obra elegida */
+.elegida{padding:88px 0;background:#fff}
+.elegida .wrap{display:grid;grid-template-columns:1fr 1.25fr;gap:64px;align-items:start}
+.elegida h2{font-size:clamp(1.9rem,4.2vw,2.9rem);line-height:1.08;margin-bottom:24px}
+.ficha{margin:0;padding:22px 24px;border:2px solid var(--tinta);display:grid;grid-template-columns:max-content 1fr;gap:6px 18px;font-size:.98rem}
+.ficha dt{font-weight:700}
+.ficha dd{margin:0}
+.comentario{font-size:1.14rem;max-width:36em}
+.comentario .cita{font-size:1.5rem;line-height:1.35;font-style:italic;border-left:8px solid var(--amarillo);padding-left:22px;margin:0 0 28px}
+
+/* ecuador */
+.ecuador{background:var(--noche);color:#f3f4fb;padding:0 0 92px}
+.ecuador .bandera{margin-bottom:76px}
+.ecuador h2{color:var(--oro);font-size:clamp(2rem,4.6vw,3.2rem);line-height:1.06;margin-bottom:20px;max-width:15em}
+.ecuador .intro{font-size:1.18rem;max-width:36em;margin-bottom:48px}
+.voces{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+.voz{border:1px solid rgba(255,255,255,.22);padding:28px 28px 26px}
+.voz svg{width:54px;height:54px;stroke:var(--oro);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;margin-bottom:12px}
+.voz h3{font-size:1.5rem;line-height:1.1;margin-bottom:4px}
+.voz .vida{color:#b8bcdc;font-size:.95rem;margin-bottom:12px}
+.voz p{font-size:1rem;line-height:1.55}
+.voz .frase{font-style:italic;font-size:1.12rem;color:var(--oro);border-left:4px solid var(--oro);padding-left:14px;margin:16px 0 0}
+.nota{font-size:.9rem;color:#b8bcdc;margin-top:26px}
+
+/* pie */
+.pie{padding:56px 0 64px;font-size:.95rem}
+.pie h2{font-size:1.4rem;margin-bottom:14px}
+.pie ul{margin:0 0 28px;padding-left:1.1em}
+.pie mark{background:#ffe9a0;padding:0 .3em}
+
+@media (max-width:900px){
+  .hero .wrap,.autor .wrap,.elegida .wrap{grid-template-columns:1fr;gap:40px}
+  .estante{height:430px;justify-content:center}
+  .lomo{width:68px}
+  .linea{grid-template-columns:repeat(2,1fr)}
+  .portada{max-width:280px}
+  .voces{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  body{font-size:17px}
+  .linea{grid-template-columns:1fr}
+  .estante{gap:5px;padding:0 6px;height:400px}
+  .lomo{width:60px;font-size:.8rem;padding:18px 0}
+  .lomo .obra{font-size:.8rem}
+  .lomo .autor{font-size:.74rem}
+  .l1{height:372px}.l2{height:318px}.l3{height:340px}.l4{height:392px}
+  .datos{grid-template-columns:1fr;gap:2px}
+  .datos dd{margin-bottom:10px}
+}
+</style>
+</head>
+<body>
+<div class="bandera" aria-hidden="true"></div>
+
+<header class="hero">
+  <div class="wrap" style="display:block;padding-bottom:0">
+    <nav class="menu" aria-label="Secciones del blog">
+      <a href="#boom">Qué fue el Boom</a>
+      <a href="#garcia-marquez">García Márquez</a>
+      <a href="#vargas-llosa">Vargas Llosa</a>
+      <a href="#cortazar">Cortázar</a>
+      <a href="#fuentes">Fuentes</a>
+      <a href="#elegida">Mi obra elegida</a>
+      <a href="#ecuador">Voces del Ecuador</a>
+    </nav>
+  </div>
+  <div class="wrap" style="display:block;margin-top:20px">
+    <h1>Cuatro escritores,<br>un continente entero</h1>
+  </div>
+  <div class="wrap">
+    <div>
+      <p class="lede">En los años sesenta, un grupo de novelistas de distintos países empezó a cambiar la forma de contar a América Latina, y el mundo entero se puso a leerlos. A ese fenómeno se le llamó el Boom latinoamericano. Aquí recorro cuatro de sus voces y las pongo a conversar con la tradición ecuatoriana.</p>
+      <p class="firma">Blog de <mark>ANTHONY YGLESIAS</mark>, Historia.</p>
+    </div>
+    <div class="estante" role="group" aria-label="Cuatro libros del Boom">
+      <a class="lomo l1" style="--i:0" href="#garcia-marquez"><span class="obra">Cien años de soledad</span><span class="autor">García Márquez</span></a>
+      <a class="lomo l2" style="--i:1" href="#vargas-llosa"><span class="obra">La casa verde</span><span class="autor">Vargas Llosa</span></a>
+      <a class="lomo l3" style="--i:2" href="#cortazar"><span class="obra">Rayuela</span><span class="autor">Cortázar</span></a>
+      <a class="lomo l4" style="--i:3" href="#fuentes"><span class="obra">La muerte de Artemio Cruz</span><span class="autor">Fuentes</span></a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="boom" id="boom">
+  <div class="wrap">
+    <h2>Un fenómeno literario que le dio la vuelta al mundo</h2>
+    <p>El Boom fue un fenómeno literario y editorial de las décadas de 1960 y 1970. Novelistas latinoamericanos publicaron obras que se tradujeron a decenas de idiomas y conquistaron lectores mucho más allá de la región.</p>
+    <p>Su gran aporte fue renovar la novela: mezclaron los tiempos, dieron la palabra a varias voces, rompieron la estructura tradicional y mostraron lo extraordinario como parte natural de la vida cotidiana, algo que se conoce como realismo mágico.</p>
+    <ol class="linea" aria-label="Libros que abrieron el camino">
+      <li style="--c:var(--rojo)"><div class="anio">1962</div><strong>La muerte de Artemio Cruz</strong><div class="quien">Carlos Fuentes</div><span>Un hombre agonizante recuerda su vida y el rumbo de México.</span></li>
+      <li style="--c:var(--verde)"><div class="anio">1963</div><strong>La ciudad y los perros</strong><div class="quien">Mario Vargas Llosa</div><span>La vida dentro de un colegio militar de Lima.</span></li>
+      <li style="--c:var(--azul)"><div class="anio">1963</div><strong>Rayuela</strong><div class="quien">Julio Cortázar</div><span>Una novela que se puede leer en más de un orden.</span></li>
+      <li style="--c:var(--amarillo)"><div class="anio">1967</div><strong>Cien años de soledad</strong><div class="quien">Gabriel García Márquez</div><span>La historia de la familia Buendía en Macondo.</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ GARCÍA MÁRQUEZ ============ -->
+<section class="autor s-amarillo" id="garcia-marquez">
+  <div class="wrap">
+    <div class="portada p-amarillo">
+      <!-- Para usar una foto real: reemplaza el <svg> por <img src="URL_DE_LA_FOTO" alt="Retrato de Gabriel García Márquez"> -->
+      <div class="arte">
+        <svg viewBox="0 0 200 240" role="img" aria-label="Mariposas amarillas, símbolo de Cien años de soledad">
+          <defs>
+            <symbol id="mariposa" viewBox="-40 -30 80 64">
+              <g fill="currentColor">
+                <path d="M0 0 C-12-24-38-24-36-6 C-35 8-14 8 0 0Z"/>
+                <path d="M0 0 C-10 8-28 22-19 29 C-10 34-2 14 0 0Z"/>
+                <path d="M0 0 C12-24 38-24 36-6 C35 8 14 8 0 0Z"/>
+                <path d="M0 0 C10 8 28 22 19 29 C10 34 2 14 0 0Z"/>
+              </g>
+            </symbol>
+          </defs>
+          <use href="#mariposa" x="62" y="22" width="86" height="69" transform="rotate(-14 105 56)"/>
+          <use href="#mariposa" x="14" y="96" width="54" height="43" transform="rotate(18 41 117)"/>
+          <use href="#mariposa" x="122" y="104" width="62" height="50" transform="rotate(-24 153 129)"/>
+          <use href="#mariposa" x="70" y="158" width="40" height="32" transform="rotate(8 90 174)"/>
+          <use href="#mariposa" x="150" y="40" width="30" height="24" transform="rotate(26 165 52)"/>
+        </svg>
+      </div>
+      <div class="titulo"><b>Cien años de soledad</b><span>Gabriel García Márquez</span></div>
+    </div>
+    <div>
+      <h2>Gabriel García Márquez</h2>
+      <p class="importa">Convirtió a Macondo en uno de los lugares más famosos de la literatura y llevó el realismo mágico a lectores de todo el mundo.</p>
+      <dl class="datos">
+        <dt>Nació</dt><dd>6 de marzo de 1927, en Aracataca, Colombia.</dd>
+        <dt>Falleció</dt><dd>17 de abril de 2014, en Ciudad de México.</dd>
+        <dt>Oficios</dt><dd>Novelista, cuentista, periodista y guionista.</dd>
+        <dt>Reconocimientos</dt><dd>Premio Nobel de Literatura 1982.</dd>
+      </dl>
+      <h3>Obras más sobresalientes</h3>
+      <ul class="obras">
+        <li><b>1961</b><span>El coronel no tiene quien le escriba</span></li>
+        <li><b>1967</b><span>Cien años de soledad</span></li>
+        <li><b>1981</b><span>Crónica de una muerte anunciada</span></li>
+        <li><b>1985</b><span>El amor en los tiempos del cólera</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VARGAS LLOSA ============ -->
+<section class="autor s-verde" id="vargas-llosa">
+  <div class="wrap">
+    <div class="portada p-verde">
+      <!-- Para usar una foto real: reemplaza el <svg> por <img src="URL_DE_LA_FOTO" alt="Retrato de Mario Vargas Llosa"> -->
+      <div class="arte">
+        <svg viewBox="0 0 200 240" role="img" aria-label="Una casa verde, símbolo de La casa verde">
+          <g fill="#245640">
+            <path d="M100 34 L28 100 H172 Z"/>
+            <rect x="44" y="100" width="112" height="78"/>
+            <rect x="148" y="52" width="14" height="34"/>
+            <rect x="0" y="178" width="200" height="8"/>
+          </g>
+          <g fill="#eaf3e5">
+            <rect x="88" y="126" width="24" height="52"/>
+            <rect x="56" y="116" width="22" height="22"/>
+            <rect x="122" y="116" width="22" height="22"/>
+          </g>
+          <circle cx="104" cy="154" r="2.4" fill="#245640"/>
+        </svg>
+      </div>
+      <div class="titulo"><b>La casa verde</b><span>Mario Vargas Llosa</span></div>
+    </div>
+    <div>
+      <h2>Mario Vargas Llosa</h2>
+      <p class="importa">Retrató el poder, la violencia y las contradicciones de la sociedad peruana con una técnica narrativa muy elaborada.</p>
+      <dl class="datos">
+        <dt>Nació</dt><dd>28 de marzo de 1936, en Arequipa, Perú.</dd>
+        <dt>Falleció</dt><dd>13 de abril de 2025, en Lima, Perú.</dd>
+        <dt>Oficios</dt><dd>Novelista, ensayista, periodista y dramaturgo.</dd>
+        <dt>Reconocimientos</dt><dd>Premio Rómulo Gallegos (1967), Premio Cervantes (1994) y Premio Nobel de Literatura (2010).</dd>
+      </dl>
+      <h3>Obras más sobresalientes</h3>
+      <ul class="obras">
+        <li><b>1963</b><span>La ciudad y los perros</span></li>
+        <li><b>1966</b><span>La casa verde</span></li>
+        <li><b>1969</b><span>Conversación en La Catedral</span></li>
+        <li><b>2000</b><span>La fiesta del Chivo</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CORTÁZAR ============ -->
+<section class="autor s-azul" id="cortazar">
+  <div class="wrap">
+    <div class="portada p-azul">
+      <!-- Para usar una foto real: reemplaza el <svg> por <img src="URL_DE_LA_FOTO" alt="Retrato de Julio Cortázar"> -->
+      <div class="arte">
+        <svg viewBox="0 0 200 240" role="img" aria-label="Un tablero de rayuela, símbolo de la novela Rayuela">
+          <g fill="none" stroke="#2b4a9b" stroke-width="4">
+            <circle cx="100" cy="32" r="22"/>
+            <rect x="76" y="62" width="48" height="36"/>
+            <rect x="52" y="98" width="48" height="36"/><rect x="100" y="98" width="48" height="36"/>
+            <rect x="76" y="134" width="48" height="36"/>
+            <rect x="52" y="170" width="48" height="36"/><rect x="100" y="170" width="48" height="36"/>
+            <rect x="76" y="206" width="48" height="30"/>
+          </g>
+          <g fill="#2b4a9b" font-family="Alfa Slab One,Georgia,serif" font-size="17" text-anchor="middle">
+            <text x="100" y="86">8</text>
+            <text x="76" y="122">6</text><text x="124" y="122">7</text>
+            <text x="100" y="158">5</text>
+            <text x="76" y="194">3</text><text x="124" y="194">4</text>
+            <text x="100" y="228">1</text>
+          </g>
+        </svg>
+      </div>
+      <div class="titulo"><b>Rayuela</b><span>Julio Cortázar</span></div>
+    </div>
+    <div>
+      <h2>Julio Cortázar</h2>
+      <p class="importa">Rompió las reglas del cuento y de la novela: sus textos juegan con el lector, con el tiempo y con lo fantástico.</p>
+      <dl class="datos">
+        <dt>Nació</dt><dd>26 de agosto de 1914, en Bruselas, Bélgica, de familia argentina; creció en Argentina.</dd>
+        <dt>Falleció</dt><dd>12 de febrero de 1984, en París, Francia.</dd>
+        <dt>Oficios</dt><dd>Cuentista, novelista, poeta y traductor.</dd>
+        <dt>Se le recuerda como</dt><dd>Uno de los grandes maestros del cuento en lengua española.</dd>
+      </dl>
+      <h3>Obras más sobresalientes</h3>
+      <ul class="obras">
+        <li><b>1951</b><span>Bestiario</span></li>
+        <li><b>1962</b><span>Historias de cronopios y de famas</span></li>
+        <li><b>1963</b><span>Rayuela</span></li>
+        <li><b>1966</b><span>Todos los fuegos el fuego</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FUENTES ============ -->
+<section class="autor s-rojo" id="fuentes">
+  <div class="wrap">
+    <div class="portada p-rojo">
+      <!-- Para usar una foto real: reemplaza el <svg> por <img src="URL_DE_LA_FOTO" alt="Retrato de Carlos Fuentes"> -->
+      <div class="arte">
+        <svg viewBox="0 0 200 240" role="img" aria-label="Un sol de piedra, símbolo de La muerte de Artemio Cruz">
+          <g transform="translate(100,120)" fill="none" stroke="#c2412d" stroke-width="5" stroke-linecap="round">
+            <circle r="16" fill="#c2412d"/>
+            <circle r="30"/>
+            <circle r="44" stroke-width="3"/>
+            <line x1="0" y1="-50" x2="0" y2="-84" transform="rotate(0.0)"/><line x1="0" y1="-50" x2="0" y2="-70" transform="rotate(22.5)"/><line x1="0" y1="-50" x2="0" y2="-84" transform="rotate(45.0)"/><line x1="0" y1="-50" x2="0" y2="-70" transform="rotate(67.5)"/><line x1="0" y1="-50" x2="0" y2="-84" transform="rotate(90.0)"/><line x1="0" y1="-50" x2="0" y2="-70" transform="rotate(112.5)"/><line x1="0" y1="-50" x2="0" y2="-84" transform="rotate(135.0)"/><line x1="0" y1="-50" x2="0" y2="-70" transform="rotate(157.5)"/><line x1="0" y1="-50" x2="0" y2="-84" transform="rotate(180.0)"/><line x1="0" y1="-50" x2="0" y2="-70" transform="rotate(202.5)"/><line x1="0" y1="-50" x2="0" y2="-84" transform="rotate(225.0)"/><line x1="0" y1="-50" x2="0" y2="-70" transform="rotate(247.5)"/><line x1="0" y1="-50" x2="0" y2="-84" transform="rotate(270.0)"/><line x1="0" y1="-50" x2="0" y2="-70" transform="rotate(292.5)"/><line x1="0" y1="-50" x2="0" y2="-84" transform="rotate(315.0)"/><line x1="0" y1="-50" x2="0" y2="-70" transform="rotate(337.5)"/>
+          </g>
+        </svg>
+      </div>
+      <div class="titulo"><b>La muerte de Artemio Cruz</b><span>Carlos Fuentes</span></div>
+    </div>
+    <div>
+      <h2>Carlos Fuentes</h2>
+      <p class="importa">Exploró la identidad de México, su historia y sus contradicciones, y fue una de las figuras clave del Boom.</p>
+      <dl class="datos">
+        <dt>Nació</dt><dd>11 de noviembre de 1928, en Ciudad de Panamá; fue escritor mexicano e hijo de un diplomático.</dd>
+        <dt>Falleció</dt><dd>15 de mayo de 2012, en Ciudad de México.</dd>
+        <dt>Oficios</dt><dd>Novelista, ensayista y diplomático.</dd>
+        <dt>Reconocimientos</dt><dd>Premio Cervantes (1987) y Premio Príncipe de Asturias de las Letras (1994).</dd>
+      </dl>
+      <h3>Obras más sobresalientes</h3>
+      <ul class="obras">
+        <li><b>1958</b><span>La región más transparente</span></li>
+        <li><b>1962</b><span>La muerte de Artemio Cruz</span></li>
+        <li><b>1962</b><span>Aura</span></li>
+        <li><b>1985</b><span>Gringo viejo</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OBRA ELEGIDA ============ -->
+<section class="elegida" id="elegida">
+  <div class="wrap">
+    <div>
+      <h2>La obra que más me llamó la atención</h2>
+      <dl class="ficha">
+        <dt>Título</dt><dd>Crónica de una muerte anunciada</dd>
+        <dt>Autor</dt><dd>Gabriel García Márquez</dd>
+        <dt>Año</dt><dd>1981</dd>
+        <dt>Dato curioso</dt><dd>Está basada en un hecho real ocurrido en 1951 en Sucre, Colombia.</dd>
+      </dl>
+    </div>
+    <div class="comentario">
+      <p class="cita">El crimen se anuncia desde el título; lo que duele es que todos lo sabían.</p>
+      <p>Elegí esta obra porque desde las primeras páginas sabemos que Santiago Nasar va a morir y, aun así, no se puede dejar de leer. Lo que más me impactó no es el crimen, sino que casi todo el pueblo se enteró de que iba a ocurrir y nadie lo evitó.</p>
+      <p>García Márquez convierte un hecho real en un espejo de la culpa colectiva: ¿cuántas veces miramos hacia otro lado por comodidad o por miedo? También me llamó la atención su forma de contar, como una investigación periodística que arma el rompecabezas a partir de los recuerdos de quienes estuvieron allí.</p>
+      <p>Es una novela corta, pero deja pensando mucho tiempo. Me recordó que la literatura latinoamericana, igual que la ecuatoriana, no solo cuenta historias: también les hace preguntas incómodas a nuestras sociedades.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ ECUADOR ============ -->
+<section class="ecuador" id="ecuador">
+  <div class="bandera" aria-hidden="true"></div>
+  <div class="wrap">
+    <h2>Y desde el Ecuador, otras voces que ya escribían con fuerza</h2>
+    <p class="intro">El Boom no nació de la nada: detrás había una tradición de escritores que denunciaban, experimentaban y mezclaban la leyenda con la realidad. El Ecuador tiene la suya, y estas cuatro voces son una muestra.</p>
+    <div class="voces">
+      <article class="voz">
+        <!-- pluma -->
+        <svg viewBox="0 0 48 48" role="img" aria-label="Pluma"><path d="M24 4 L36 26 L24 44 L12 26 Z"/><path d="M24 44 V24"/><circle cx="24" cy="24" r="2.4"/></svg>
+        <h3>Juan Montalvo</h3>
+        <div class="vida">Ambato, 1832 – París, 1889</div>
+        <p>Ensayista y polemista, usó la palabra como arma contra la tiranía. Su obra más conocida es <em>Siete tratados</em> (1882).</p>
+        <p class="frase">La pluma también es una forma de coraje.</p>
+      </article>
+      <article class="voz">
+        <!-- choza -->
+        <svg viewBox="0 0 48 48" role="img" aria-label="Choza"><path d="M4 26 L24 8 L44 26 Z"/><path d="M10 26 V44 H38 V26"/><path d="M20 44 V34 H28 V44"/></svg>
+        <h3>Jorge Icaza</h3>
+        <div class="vida">Quito, 1906 – 1978</div>
+        <p>Novelista del indigenismo. En <em>Huasipungo</em> (1934) denunció la explotación de los indígenas en la sierra ecuatoriana.</p>
+        <p class="frase">Una novela puede ser un reclamo de justicia.</p>
+      </article>
+      <article class="voz">
+        <!-- cuadrados fragmentados -->
+        <svg viewBox="0 0 48 48" role="img" aria-label="Formas fragmentadas"><rect x="6" y="10" width="22" height="22" transform="rotate(-12 17 21)"/><rect x="20" y="18" width="22" height="22" transform="rotate(10 31 29)"/></svg>
+        <h3>Pablo Palacio</h3>
+        <div class="vida">Loja, 1906 – Guayaquil, 1947</div>
+        <p>Escritor de vanguardia que rompió con las formas tradicionales. Su relato <em>Un hombre muerto a puntapiés</em> (1927) sigue sorprendiendo.</p>
+        <p class="frase">Escribir distinto también es una forma de rebeldía.</p>
+      </article>
+      <article class="voz">
+        <!-- manglar -->
+        <svg viewBox="0 0 48 48" role="img" aria-label="Raíces de manglar"><path d="M24 4 V22"/><path d="M24 22 C14 26 10 36 6 44"/><path d="M24 22 C34 26 38 36 42 44"/><path d="M24 22 C22 30 22 38 20 44"/><path d="M24 22 C26 30 26 38 28 44"/></svg>
+        <h3>Demetrio Aguilera Malta</h3>
+        <div class="vida">Guayaquil, 1909 – Ciudad de México, 1981</div>
+        <p>Parte del Grupo de Guayaquil. Escribió <em>Don Goyo</em> (1933) y <em>Siete lunas y siete serpientes</em> (1970), una novela con aire de realismo mágico.</p>
+        <p class="frase">Donde el manglar respira, la realidad se vuelve leyenda.</p>
+      </article>
+    </div>
+    <p class="nota">Las frases destacadas son de mi autoría, inspiradas en la obra de cada escritor.</p>
+  </div>
+</section>
+
+<footer class="pie">
+  <div class="wrap">
+    <h2>Fuentes de consulta</h2>
+    <ul>
+      <li>Fundación Nobel: nobelprize.org</li>
+      <li>Centro Virtual Cervantes: cvc.cervantes.es</li>
+      <li>Biblioteca Virtual Miguel de Cervantes: cervantesvirtual.com</li>
+      <li>Real Academia Española: rae.es</li>
+    </ul>
+    <p>Blog creado por <mark>ANTHONY YGLESIAS</mark> para la asignatura de Historia. Docente: MSc. Laura Iza.</p>
+  </div>
+</footer>
+
+</body>
+</html>
